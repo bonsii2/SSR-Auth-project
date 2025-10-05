@@ -2,6 +2,7 @@
 import { FetchOrganization } from "../hooks/fetchOrganization";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { supabase } from "../hooks/useSupabase";
 type organization = {
     id: string;
     name: string;
@@ -19,6 +20,10 @@ useEffect(() =>{
          }
          loadData();
 }, []);
+
+ async function handleDelete(id: string) {
+  const { error } = await supabase.from("organization").delete().eq("id", id);
+}
 
 
 
@@ -40,6 +45,10 @@ return (
             />
           )}
          <Link href={`/organizations/edit/${org.id}`}>edit</Link>
+         <button  onClick={() => {
+          if(confirm('are you sure to delete this item')){
+          handleDelete(org.id)}}}>
+            delete</button>
         </li>
       ))}
     </ul>
