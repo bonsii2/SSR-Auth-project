@@ -19,11 +19,36 @@ useEffect(() =>{
   setOrganizations(orgs);
          }
          loadData();
+
+         const subscription = supabase
+         .channel('org-changes')
+         .on(
+          'postgres_changes',
+          {
+            event: 'DELETE',
+            schema: 'public',
+            table: 'organization',
+          },
+          (payload) =>{
+            const deleteId = payload.old.id;
+            setOrganizations(prev => prev.filter(organizations => organizations.id != deleteId))
+          }
+         )
+         .subscribe();
+
+         return () => {
+          supabase.removeChannel(subscription);
+         }
 }, []);
 
  async function handleDelete(id: string) {
   const { error } = await supabase.from("organization").delete().eq("id", id);
+
+  if (error) {
+    console.log('error :' + error.message);
+  }
 }
+
 
 
 
@@ -45,7 +70,7 @@ return (
             />
           )}
          <Link href={`/organizations/edit/${org.id}`}>edit</Link>
-         <button  onClick={() => {
+         <button className="ml-3"  onClick={() => {
           if(confirm('are you sure to delete this item')){
           handleDelete(org.id)}}}>
             delete</button>
@@ -56,3 +81,4 @@ return (
 );
 
 }
+
