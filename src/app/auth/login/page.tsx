@@ -125,6 +125,8 @@ export default function Login() {
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
+      
+        
 
         <button
           type="submit"
@@ -140,6 +142,7 @@ export default function Login() {
         >
           Forgot password?
         </Link>
+        <Link href={'/auth/signup'}>register</Link>
 
         <div className="relative my-4">
           <div className="absolute inset-0 flex items-center">

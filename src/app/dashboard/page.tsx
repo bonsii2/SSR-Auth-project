@@ -46,6 +46,13 @@ export default async function Page() {
           >
             organizations
           </Link>
+          <Link
+            href="/users"
+            className="w-full text-center bg-green-500 text-white py-2 rounded-lg shadow hover:bg-green-600 transition"
+          >
+            users
+          </Link>
+          
         </nav>
 
         {/* Logout form */}

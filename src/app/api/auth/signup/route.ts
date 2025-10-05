@@ -9,6 +9,8 @@ const cookiesStore = cookies();
 const formData = await req.formData();
 const email = String(formData.get('email'));
 const password = String(formData.get('password'));
+const firstName = String(formData.get('first_name'));
+const lastName = String(formData.get('last_name'))
 
 if(!email || !password){
     return NextResponse.json({error: "email and password are required"}, {status: 400 });
@@ -25,6 +27,10 @@ const {data, error} = await supabase
     {
         email, password,
         options:{
+            data: {
+                first_name: firstName, 
+                last_name: lastName
+            },
             emailRedirectTo: `${url.origin}/auth/callback`
         }
     }
